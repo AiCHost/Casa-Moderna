@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASA MODERNA - Esposizione Mobili di Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F5F1E8;
+            --charcoal: #2C2C2C;
+            --warm-brown: #8B6F47;
+            --soft-taupe: #B8A890;
+            --deep-green: #3A4D3A;
+            --gold: #C9A961;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 111, 71, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: var(--charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--warm-brown);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--warm-brown);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--cream) 0%, #E8DCC8 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--charcoal);
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--warm-brown);
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--charcoal);
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border: 2px solid var(--charcoal);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--warm-brown);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            border-color: var(--warm-brown);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            border: 1px solid rgba(139, 111, 71, 0.2);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(5deg); }
+            50% { transform: translate(-15px, 15px) rotate(-5deg); }
+            75% { transform: translate(15px, 10px) rotate(3deg); }
+        }
+
+        /* Featured Collection */
+        .featured {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+            color: var(--charcoal);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--warm-brown);
+            letter-spacing: 2px;
+            margin-bottom: 5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .collection-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .collection-item:nth-child(1) { animation-delay: 0.1s; }
+        .collection-item:nth-child(2) { animation-delay: 0.2s; }
+        .collection-item:nth-child(3) { animation-delay: 0.3s; }
+        .collection-item:nth-child(4) { animation-delay: 0.4s; }
+        .collection-item:nth-child(5) { animation-delay: 0.5s; }
+        .collection-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .item-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--soft-taupe) 0%, var(--warm-brown) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 44, 44, 0.1);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .collection-item:hover .item-image {
+            transform: scale(1.05);
+        }
+
+        .collection-item:hover .item-image::before {
+            opacity: 1;
+        }
+
+        .item-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .item-info {
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        .item-category {
+            font-size: 0.85rem;
+            color: var(--warm-brown);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 8rem 5%;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            color: var(--soft-taupe);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .contact-item span {
+            font-weight: 600;
+            color: var(--warm-brown);
+            min-width: 100px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 1px solid var(--soft-taupe);
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: var(--charcoal);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--warm-brown);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            padding: 1rem 2rem;
+            background: var(--charcoal);
+            color: var(--cream);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .submit-btn:hover {
+            background: var(--warm-brown);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--soft-taupe);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">CASA MODERNA</div>
+            <ul class="nav-links">
+                <li><a href="#collezione">Collezione</a></li>
+                <li><a href="#chi-siamo">Chi Siamo</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+        </div>
+        <div class="hero-content">
+            <h1>DESIGN SENZA TEMPO</h1>
+            <p>Esposizione Mobili di Alta Qualità</p>
+            <a href="#collezione" class="cta-button">Scopri la Collezione</a>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="featured" id="collezione">
+        <h2 class="section-title">La Nostra Collezione</h2>
+        <p class="section-subtitle">Pezzi Selezionati per Ogni Ambiente</p>
+        
+        <div class="collection-grid">
+            <div class="collection-item">
+                <div class="item-image">
+                    <div class="item-icon">🛋️</div>
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">Divano Venezia</h3>
+                    <p class="item-category">Salotto</p>
+                </div>
+            </div>
+
+            <div class="collection-item">
+                <div class="item-image" style="background: linear-gradient(135deg, #8B6F47 0%, #6B5437 100%);">
+                    <div class="item-icon">🪑</div>
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">Sedia Milano</h3>
+                    <p class="item-category">Sala da Pranzo</p>
+                </div>
+            </div>
+
+            <div class="collection-item">
+                <div class="item-image" style="background: linear-gradient(135deg, #3A4D3A 0%, #2A3D2A 100%);">
+                    <div class="item-icon">🛏️</div>
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">Letto Roma</h3>
+                    <p class="item-category">Camera da Letto</p>
+                </div>
+            </div>
+
+            <div class="collection-item">
+                <div class="item-image" style="background: linear-gradient(135deg, #C9A961 0%, #B89951 100%);">
+                    <div class="item-icon">📚</div>
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">Libreria Firenze</h3>
+                    <p class="item-category">Studio</p>
+                </div>
+            </div>
+
+            <div class="collection-item">
+                <div class="item-image" style="background: linear-gradient(135deg, #B8A890 0%, #A89880 100%);">
+                    <div class="item-icon">🍽️</div>
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">Tavolo Torino</h3>
+                    <p class="item-category">Sala da Pranzo</p>
+                </div>
+            </div>
+
+            <div class="collection-item">
+                <div class="item-image" style="background: linear-gradient(135deg, #6B5437 0%, #5B4427 100%);">
+                    <div class="item-icon">🪞</div>
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">Specchio Napoli</h3>
+                    <p class="item-category">Accessori</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="chi-siamo">
+        <div class="about-content">
+            <h2>Chi Siamo</h2>
+            <p>
+                Casa Moderna è un'esposizione di mobili che unisce tradizione artigianale e design contemporaneo. 
+                Dal 1985, selezioniamo per voi i migliori pezzi di arredamento, creati da maestri artigiani italiani 
+                con materiali di prima qualità.
+            </p>
+            <p>
+                Ogni mobile nella nostra collezione racconta una storia di passione, dedizione e attenzione ai dettagli. 
+                Crediamo che l'arredamento non sia solo funzionale, ma un'espressione della vostra personalità e del vostro stile di vita.
+            </p>
+            <p>
+                Visitateci nel nostro showroom per scoprire come possiamo trasformare la vostra casa in uno spazio unico e accogliente.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contatti">
+        <h2 class="section-title">Contattaci</h2>
+        <p class="section-subtitle">Siamo a Vostra Disposizione</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Informazioni</h3>
+                <div class="contact-item">
+                    <span>Indirizzo:</span>
+                    <p>Via del Design 123<br>20100 Milano, Italia</p>
+                </div>
+                <div class="contact-item">
+                    <span>Telefono:</span>
+                    <p>+39 02 1234 5678</p>
+                </div>
+                <div class="contact-item">
+                    <span>Email:</span>
+                    <p>info@casamoderna.it</p>
+                </div>
+                <div class="contact-item">
+                    <span>Orari:</span>
+                    <p>Lun - Sab: 9:00 - 19:00<br>Domenica: Chiuso</p>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Messaggio</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Invia Messaggio</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Casa Moderna. Tutti i diritti riservati. | Design con passione in Italia</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Grazie per il tuo messaggio! Ti contatteremo presto.');
+            this.reset();
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.collection-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
